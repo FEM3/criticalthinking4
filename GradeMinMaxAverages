@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class GradeMinMaxAverages {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        double sum = 0;
+        double maximum = Double.NEGATIVE_INFINITY;
+        double minimum = Double.POSITIVE_INFINITY;
+        double score;
+
+        System.out.println("Enter 10 grades:");
+
+        for (int i = 1; i <= 10; i++) {
+            System.out.print("Enter Score (Grade) #" + i + ": ");
+            
+            while (!input.hasNextDouble()) {
+                System.out.print("Invalid input. Please re-enter a score (numerical): ");
+                input.next();
+            }
+            
+            score = input.nextDouble();
+            sum += score;
+
+            if (score > maximum) {
+                maximum = score;
+            }
+            if (score < minimum) {
+                minimum = score;
+            }
+        }
+
+        double average = sum / 10;
+
+        System.out.printf("Average: %.2f\n", average);
+        System.out.printf("Maximum: %.2f\n", maximum);
+        System.out.printf("Minimum: %.2f\n", minimum);
+
+        input.close();
+    }
+}
